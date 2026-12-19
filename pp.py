@@ -103,16 +103,6 @@ button[data-testid="stExpandSidebarButton"] span {
 }
 .mod-title {font-size: 1.02rem; font-weight: 700; color: #0f2744; margin-bottom: 6px;}
 .mod-desc {font-size: 0.87rem; color: #475569; line-height: 1.4;}
-html, body, .stApp,
-[data-testid="stSlider"],
-[data-testid="stSlider"] *,
-[data-baseweb="slider"],
-[data-baseweb="slider"] * {
-    direction: ltr !important;
-}
-[data-baseweb="slider"] {
-    text-align: left !important;
-}
 </style>
 """,
     unsafe_allow_html=True,
