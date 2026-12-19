@@ -23,6 +23,23 @@ footer {visibility: hidden;}
 [data-testid="stDeployButton"],
 [data-testid="stAppDeployButton"],
 [data-testid="stMainMenu"] {display: none !important;}
+[data-testid="stToolbarActions"],
+[data-testid="stActionButton"],
+[data-testid="stStatusWidget"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+.block-container {
+    padding-top: 3.4rem !important;
+    padding-bottom: 4rem !important;
+}
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 3.2rem !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+}
 div[data-testid="stDecoration"] {display: none !important;}
 header[data-testid="stHeader"] {
     background: transparent !important;
@@ -86,6 +103,16 @@ button[data-testid="stExpandSidebarButton"] span {
 }
 .mod-title {font-size: 1.02rem; font-weight: 700; color: #0f2744; margin-bottom: 6px;}
 .mod-desc {font-size: 0.87rem; color: #475569; line-height: 1.4;}
+html, body, .stApp,
+[data-testid="stSlider"],
+[data-testid="stSlider"] *,
+[data-baseweb="slider"],
+[data-baseweb="slider"] * {
+    direction: ltr !important;
+}
+[data-baseweb="slider"] {
+    text-align: left !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -1322,54 +1349,100 @@ dim = calculer_dimensionnement(cfg)
 # 6. PAGE 0 : ACCUEIL (Bannière plein écran sans marges blanches)
 # ---------------------------------------------------------------------------
 if page == PAGES[0]:
-    logo = svg_logo_emblem(68, 132, 2.1)
-    hero_svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620">'
-        '<circle cx="1020" cy="145" r="56" fill="#fbbf24" opacity="0.96"/>'
-        '<g opacity="0.96">'
-        '<polygon points="710,540 1150,540 1090,340 790,340" fill="#0f2744" stroke="#7dd3fc" stroke-width="3.5"/>'
-        '<line x1="770" y1="390" x2="1105" y2="390" stroke="#38bdf8" stroke-width="2.2"/>'
-        '<line x1="750" y1="440" x2="1120" y2="440" stroke="#38bdf8" stroke-width="2.2"/>'
-        '<line x1="730" y1="490" x2="1135" y2="490" stroke="#38bdf8" stroke-width="2.2"/>'
-        '<line x1="865" y1="340" x2="820" y2="540" stroke="#7dd3fc" stroke-width="2.2"/>'
-        '<line x1="940" y1="340" x2="930" y2="540" stroke="#7dd3fc" stroke-width="2.2"/>'
-        '<line x1="1015" y1="340" x2="1040" y2="540" stroke="#7dd3fc" stroke-width="2.2"/>'
-        '<path d="M 760 280 Q 880 280 935 300 T 990 480" fill="none" stroke="#fbbf24" stroke-width="4" opacity="0.68" stroke-dasharray="10,7"/>'
-        '</g>'
-        f'{logo}'
-        '<text x="220" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">SolarLab Maroc</text>'
-        '<text x="222" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#e0f2fe">Plateforme interactive d\'étude et de simulation photovoltaïque</text>'
-        '<text x="78" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#f1f5f9">Analyse physique des modules (I-V, P-V), bilan horaire</text>'
-        '<text x="78" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#f1f5f9">batterie (SOC), optimisation d\'inclinaison,</text>'
-        '<text x="78" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#f1f5f9">hacheur DC-DC (MPPT) et câblage complet.</text>'
-        '<rect x="72" y="475" width="184" height="46" rx="23" fill="#0f2744" stroke="#fbbf24" stroke-width="2"/>'
-        '<text x="164" y="505" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#fef08a">Courbes I-V et P-V</text>'
-        '<rect x="272" y="475" width="172" height="46" rx="23" fill="#0f2744" stroke="#38bdf8" stroke-width="2"/>'
-        '<text x="358" y="505" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#bae6fd">Simulation 24h</text>'
-        '<rect x="460" y="475" width="196" height="46" rx="23" fill="#0f2744" stroke="#34d399" stroke-width="2"/>'
-        '<text x="558" y="505" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#a7f3d0">Hacheur et Câblage</text>'
+    logo_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52">'
+        f'{svg_logo_emblem(0, 0, 1.0)}'
         '</svg>'
     )
-    svg_b64 = base64.b64encode(hero_svg.encode("utf-8")).decode("ascii")
+    panel_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 460">'
+        '<circle cx="335" cy="70" r="54" fill="#fbbf24" opacity="0.96"/>'
+        '<g opacity="0.96">'
+        '<polygon points="25,440 465,440 405,240 105,240" fill="#0f2744" stroke="#7dd3fc" stroke-width="3.5"/>'
+        '<line x1="85" y1="290" x2="420" y2="290" stroke="#38bdf8" stroke-width="2.2"/>'
+        '<line x1="65" y1="340" x2="435" y2="340" stroke="#38bdf8" stroke-width="2.2"/>'
+        '<line x1="45" y1="390" x2="450" y2="390" stroke="#38bdf8" stroke-width="2.2"/>'
+        '<line x1="180" y1="240" x2="135" y2="440" stroke="#7dd3fc" stroke-width="2.2"/>'
+        '<line x1="255" y1="240" x2="245" y2="440" stroke="#7dd3fc" stroke-width="2.2"/>'
+        '<line x1="330" y1="240" x2="355" y2="440" stroke="#7dd3fc" stroke-width="2.2"/>'
+        '<path d="M 75 180 Q 195 180 250 200 T 305 380" fill="none" stroke="#fbbf24" stroke-width="4" opacity="0.72" stroke-dasharray="10,7"/>'
+        '</g>'
+        '</svg>'
+    )
+    logo_b64 = base64.b64encode(logo_svg.encode("utf-8")).decode("ascii")
+    panel_b64 = base64.b64encode(panel_svg.encode("utf-8")).decode("ascii")
     bg_css = (
         "background-color:#0b1f3a;"
         "background-image:radial-gradient(circle at 86% 22%, rgba(251,191,36,0.52) 0%, rgba(245,158,11,0.18) 25%, rgba(2,132,199,0) 52%),"
         "linear-gradient(135deg, #0b1f3a 0%, #12345d 56%, #0284c7 100%);"
     )
-    st.markdown(
-        '<style>'
-        f'.stApp, [data-testid="stAppViewContainer"], section.main, section[data-testid="stMain"] {{{bg_css} min-height: 100vh !important; overflow-x: hidden !important;}}'
+    hero_css = (
+        '.stApp, [data-testid="stAppViewContainer"], section.main, section[data-testid="stMain"] {'
+        + bg_css
+        + ' min-height: 100vh !important; min-height: 100dvh !important; overflow-x: hidden !important;}'
         'section[data-testid="stSidebar"] {background: #f0f2f6 !important;}'
-        'section.main > div, section[data-testid="stMain"] > div, .block-container, [data-testid="stMainBlockContainer"], [data-testid="stAppViewBlockContainer"] {padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important;}'
-        'section.main [data-testid="stVerticalBlock"], section[data-testid="stMain"] [data-testid="stVerticalBlock"], section.main [data-testid="stMarkdownContainer"], section[data-testid="stMain"] [data-testid="stMarkdownContainer"] {gap: 0 !important; padding: 0 !important; margin: 0 !important;}'
-        '</style>'
-        f'<div style="width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px 28px;box-sizing:border-box;{bg_css}">'
-        f'<img src="data:image/svg+xml;base64,{svg_b64}" alt="Bannière SolarLab Maroc" '
-        'style="width:100%;max-width:1280px;max-height:92vh;height:auto;display:block;" />'
-        '</div>',
-        unsafe_allow_html=True,
+        'section.main > div, section[data-testid="stMain"] > div, .block-container, '
+        '[data-testid="stMainBlockContainer"], [data-testid="stAppViewBlockContainer"] '
+        '{padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important;}'
+        'section.main [data-testid="stVerticalBlock"], section[data-testid="stMain"] [data-testid="stVerticalBlock"], '
+        'section.main [data-testid="stMarkdownContainer"], section[data-testid="stMain"] [data-testid="stMarkdownContainer"] '
+        '{gap: 0 !important; padding: 0 !important; margin: 0 !important;}'
+        '.sl-hero {width:100%; min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center; '
+        'padding:56px 40px 36px 40px; box-sizing:border-box; font-family:"Segoe UI", system-ui, -apple-system, sans-serif;}'
+        '.sl-hero-inner {width:100%; max-width:1180px; display:flex; align-items:center; justify-content:space-between; gap:44px;}'
+        '.sl-hero-left {flex:1.25; min-width:0;}'
+        '.sl-brand {display:flex; align-items:center; gap:18px; margin-bottom:16px;}'
+        '.sl-logo {width:82px; height:auto; flex-shrink:0; display:block;}'
+        '.sl-title {font-size:clamp(2.1rem, 4.4vw, 3.8rem); font-weight:800; color:#ffffff; line-height:1.08; margin:0;}'
+        '.sl-sub {font-size:clamp(0.95rem, 1.45vw, 1.2rem); font-weight:500; color:#e0f2fe; margin-top:8px; line-height:1.35;}'
+        '.sl-desc {font-size:clamp(0.96rem, 1.35vw, 1.15rem); color:#f1f5f9; line-height:1.6; max-width:560px; margin:18px 0 26px 0;}'
+        '.sl-pills {display:flex; flex-wrap:wrap; gap:12px;}'
+        '.sl-pill {display:inline-flex; align-items:center; justify-content:center; padding:10px 20px; border-radius:999px; '
+        'background:rgba(15,39,68,0.88); font-size:0.95rem; font-weight:600; white-space:nowrap;}'
+        '.sl-pill-amber {border:1.8px solid #fbbf24; color:#fef08a;}'
+        '.sl-pill-blue {border:1.8px solid #38bdf8; color:#bae6fd;}'
+        '.sl-pill-green {border:1.8px solid #34d399; color:#a7f3d0;}'
+        '.sl-hero-right {flex:0.9; display:flex; align-items:center; justify-content:center;}'
+        '.sl-panel-img {width:100%; max-width:440px; height:auto; display:block;}'
+        '@media (max-width: 900px) {'
+        '.sl-hero {padding:72px 20px 92px 20px; align-items:center;}'
+        '.sl-hero-inner {flex-direction:column; text-align:center; gap:26px;}'
+        '.sl-brand {flex-direction:column; gap:10px; margin-bottom:12px;}'
+        '.sl-logo {width:66px;}'
+        '.sl-desc {margin:14px auto 20px auto; max-width:440px;}'
+        '.sl-pills {justify-content:center; gap:10px;}'
+        '.sl-pill {padding:8px 16px; font-size:0.86rem;}'
+        '.sl-panel-img {max-width:290px;}'
+        '}'
     )
-
+    hero_html = (
+        '<div class="sl-hero">'
+        '<div class="sl-hero-inner">'
+        '<div class="sl-hero-left">'
+        '<div class="sl-brand">'
+        f'<img class="sl-logo" src="data:image/svg+xml;base64,{logo_b64}" alt="Logo SolarLab Maroc" />'
+        '<div>'
+        '<div class="sl-title">SolarLab Maroc</div>'
+        '<div class="sl-sub">Plateforme interactive d\'étude et de simulation photovoltaïque</div>'
+        '</div>'
+        '</div>'
+        '<div class="sl-desc">'
+        'Analyse physique des modules (I-V, P-V), bilan horaire batterie (SOC), '
+        'optimisation d\'inclinaison, hacheur DC-DC (MPPT) et câblage complet.'
+        '</div>'
+        '<div class="sl-pills">'
+        '<span class="sl-pill sl-pill-amber">Courbes I-V et P-V</span>'
+        '<span class="sl-pill sl-pill-blue">Simulation 24h</span>'
+        '<span class="sl-pill sl-pill-green">Hacheur et Câblage</span>'
+        '</div>'
+        '</div>'
+        '<div class="sl-hero-right">'
+        f'<img class="sl-panel-img" src="data:image/svg+xml;base64,{panel_b64}" alt="Panneau solaire" />'
+        '</div>'
+        '</div>'
+        '</div>'
+    )
+    render_html(f'<style>{hero_css}</style>{hero_html}')
 # ---------------------------------------------------------------------------
 # 7. PAGE 1 : COURBES CARACTÉRISTIQUES I-V & P-V
 # ---------------------------------------------------------------------------
@@ -1510,7 +1583,7 @@ elif page == PAGES[3]:
         )
     with c_b2:
         azimut_usr = st.slider(
-            "Azimut par rapport au Sud (0° = Sud, -90° = Est, +90° = Ouest) :",
+            "Azimut (°) — 0° Sud · -90° Est · +90° Ouest",
             -90, 90, 0, step=5,
             key="p3_azimut",
         )
